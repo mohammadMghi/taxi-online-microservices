@@ -23,7 +23,7 @@ class AccpetRideController extends Controller
                 $foundedRide = Ride::find($id);
                 break;
             }
-        } 
+        }  
 
         if (!isset($foundedRide) || !$foundedRide) {
             return response()->json([

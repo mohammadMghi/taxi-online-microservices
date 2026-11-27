@@ -451,6 +451,40 @@ services:
       php -S 0.0.0.0:8000 -t public"
 
 
+  notification-kafka-ride-accepted-consumer:
+    build:
+      context: ./NotificationService
+      dockerfile: Dockerfile
+
+    container_name: taxi-notification-kafka-ride-accepted-consumer
+    restart: unless-stopped
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+
+    env_file:
+      - ./NotificationService/.env
+
+    environment:
+      DB_HOST: mysql
+      REDIS_HOST: redis
+      KAFKA_BROKERS: kafka:9092
+
+    volumes:
+      - ./NotificationService:/var/www
+      - notification_vendor:/var/www/vendor
+
+    networks:
+      - taxi-network
+
+    command: php artisan kafka:ride-accepted-consumer
+
+
   notification-kafka-consumer:
     build:
       context: ./NotificationService
@@ -586,6 +620,19 @@ services:
 
     networks:
       - taxi-network
+
+# =========================
+# Dozzle
+# =========================
+
+  dozzle:
+    image: amir20/dozzle:latest
+    container_name: dozzle
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9999:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
 
 
 # =========================

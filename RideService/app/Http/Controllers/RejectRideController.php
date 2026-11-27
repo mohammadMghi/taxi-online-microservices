@@ -36,7 +36,7 @@ class RejectRideController extends Controller
             ->withBodyKey('rideId', $ride->id)
             ->withBodyKey('driverId', $driver_id)
             ->send();
-
+ 
         return response()->json([
             'message' => 'Ride rejected successfully.',
             'data' => $ride,
