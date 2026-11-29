@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'taxi' => [
+        'gateway' => env('GATEWAY', 'http://localhost:8080'), 
+    ],
+
 ];
