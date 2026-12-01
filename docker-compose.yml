@@ -97,7 +97,6 @@ services:
       timeout: 5s
       retries: 5
 
-
   # =========================
   # User Service
   # =========================
@@ -406,6 +405,40 @@ services:
       - taxi-network
 
     command: php artisan kafka:consume-insufficient-balance
+
+
+  ride-outbox-messages:
+    build:
+      context: ./RideService
+      dockerfile: Dockerfile
+
+    container_name: ride-outbox-messages
+    restart: unless-stopped
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+
+    env_file:
+      - ./RideService/.env
+
+    environment:
+      DB_HOST: mysql
+      REDIS_HOST: redis
+      KAFKA_BROKERS: kafka:9092
+
+    volumes:
+      - ./RideService:/var/www
+      - ride_vendor:/var/www/vendor
+
+    networks:
+      - taxi-network
+
+    command: php artisan app:publish-outbox-messages
 
 
   # =========================

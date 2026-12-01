@@ -14,9 +14,8 @@ return new class extends Migration
         Schema::create('outbox_messages', function (Blueprint $table) {
             $table->id();
             $table->string('topic');
-            $table->string('message');
-            $table->string('acks');
-            $table->timestamp('published_at');
+            $table->json('message');
+            $table->timestamp('published_at')->nullable();
             $table->timestamps();
         });
     }

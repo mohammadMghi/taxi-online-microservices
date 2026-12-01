@@ -10,3 +10,4 @@ Route::get('/user', function (Request $request) {
 
 
 Route::post('/v1/locations/driver_current', [App\Http\Controllers\UpdateDriverLocationController::class, 'updateLocation']);
+Route::get('/v1/locations/driver_current', [App\Http\Controllers\GetCurrentLocationController::class, 'index']);

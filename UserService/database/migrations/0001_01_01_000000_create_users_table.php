@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
+            $table->enum('role' , ['passenger' , 'driver'])->default('passenger');
             $table->string('name');
             $table->bigInteger('balance')->default(0);
             $table->string('email')->unique();

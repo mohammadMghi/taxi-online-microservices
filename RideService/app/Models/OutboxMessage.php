@@ -5,8 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable('topic' , 'message' , 'acks' , 'published_at')]
+#[Fillable('topic' , 'message' , 'published_at')]
 class OutboxMessage extends Model
 {
-    //
+    protected function casts(): array
+    {
+        return [
+            'message' => 'array',
+            'published_at' => 'datetime',
+        ];
+    }
 }

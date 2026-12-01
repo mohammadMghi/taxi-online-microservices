@@ -41,12 +41,12 @@ class ConsumeNearbyDrivers extends Command
                     $pickup_long,
                     $pickup_lat,
                     5,
-                    20
+                    9999999
                 );
 
-                foreach($nearbyDrivers as [$driver, $distance]) {
+                $this->info('drivers: ' . json_encode($nearbyDrivers));
 
-                    $this->info("foreach");
+                foreach($nearbyDrivers as [$driver, $distance]) {
 
                     $this->info("foreach driver: {$driver} distance: {$distance}");
 
